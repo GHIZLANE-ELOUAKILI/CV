@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salma BOUAYAD - Développeuse Web Junior</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #00AEEF;
+            --accent-blue: #2AC3FF;
+            --accent-cyan: #00D4FF;
+            --accent-navy: #0087CC;
+            --bg-dark: #0F0F0F;
+            --bg-card: #1A1A1A;
+            --text-light: #F5F5F5;
+            --text-muted: #A0A0A0;
+            --glass-bg: rgba(26, 26, 26, 0.7);
+            --glass-border: rgba(0, 174, 239, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .cv-container {
+            max-width: 1000px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 2fr;
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Effet cyberpunk */
+        .cv-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            z-index: 1;
+        }
+
+        .cv-container::after {
+            content: "01100100 01100101 01110110 01100101 01101100 01101111 01110000 01110000 01100101 01110101 01110011 01100101";
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.7rem;
+            color: rgba(0, 212, 255, 0.2);
+            letter-spacing: 2px;
+            pointer-events: none;
+        }
+
+        /* ===== SIDEBAR GAUCHE ===== */
+        .sidebar {
+            background: rgba(15, 15, 15, 0.9);
+            padding: 40px 30px;
+            border-right: 1px solid var(--glass-border);
+            position: relative;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+    
+       .photo-placeholder {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;      /* ✅ Correction ici */
+    overflow: hidden;
+    margin: 0 auto 20px;
+
+    border: 2px solid rgba(42, 195, 255, 0.4);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;      /* Optionnel mais recommandé */
+}
+
+
+        .name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title {
+            color: var(--accent-blue);
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .contact-info li:hover {
+            color: var(--text-light);
+            transform: translateX(5px);
+        }
+
+        .contact-info i {
+            width: 24px;
+            color: var(--accent-cyan);
+            margin-right: 12px;
+            font-size: 1rem;
+        }
+
+        /* Compétences */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--accent-cyan);
+        }
+
+        .skill-category {
+            margin-bottom: 25px;
+        }
+
+        .skill-category h4 {
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: rgba(0, 174, 239, 0.1);
+            color: var(--accent-cyan);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 212, 255, 0.2);
+            color: white;
+            transform: translateY(-2px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Langues */
+        .language-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .language-name {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .language-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dot.filled {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            box-shadow: 0 0 5px var(--accent-cyan);
+        }
+
+        /* ===== CONTENU PRINCIPAL ===== */
+        .main-content {
+            padding: 40px 35px;
+            background: rgba(15, 15, 15, 0.7);
+        }
+
+        /* Profil */
+        .summary {
+            background: rgba(0, 174, 239, 0.05);
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+            border-left: 4px solid var(--accent-cyan);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .summary p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Sections */
+        .content-section {
+            margin-bottom: 35px;
+        }
+
+        /* Formation */
+        .timeline-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed rgba(0, 212, 255, 0.1);
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .timeline-date {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--accent-cyan);
+            font-weight: 500;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            padding-top: 3px;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+
+        .timeline-content .institution {
+            color: var(--accent-blue);
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Projets */
+        .project-card {
+            background: rgba(26, 26, 26, 0.7);
+            border: 1px solid rgba(0, 174, 239, 0.1);
+            border-radius: var(--radius);
+            padding: 22px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 174, 239, 0.15);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .project-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .project-tech {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            background: rgba(0, 174, 239, 0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .project-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .project-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-features span {
+            font-size: 0.8rem;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        /* Loisirs */
+        .hobby-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .hobby-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(0, 174, 239, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            font-size: 1.8rem;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .hobby-icon:hover {
+            background: rgba(0, 212, 255, 0.2);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .hobby-item {
+            text-align: center;
+            flex: 1;
+            min-width: 70px;
+        }
+
+        .hobby-item span {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .sidebar, .main-content { padding: 30px 20px; }
+            .project-header { flex-direction: column; gap: 10px; }
+            .photo-placeholder { width: 130px; height: 130px; font-size: 2.8rem; }
+            .hobby-items { justify-content: center; }
+        }
+
+        /* Effet de survol général */
+        * {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation pour les points de langue */
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .dot.filled {
+            animation: pulse 2s infinite;
+        }
+
+        /* Délais d'animation pour les points */
+        .dot.filled:nth-child(1) { animation-delay: 0s; }
+        .dot.filled:nth-child(2) { animation-delay: 0.2s; }
+        .dot.filled:nth-child(3) { animation-delay: 0.4s; }
+        .dot.filled:nth-child(4) { animation-delay: 0.6s; }
+        .dot.filled:nth-child(5) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Sidebar gauche -->
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="photo-placeholder">
+                    <img src="meee.jpg"> 
+                   
+                </div>
+                <h1 class="name">GHIZLANE-ELOUAKILI</h1>
+                <p class="title">Génie informatique</p>
+            </div>
+
+            <ul class="contact-info">
+                <li><i class="fas fa-envelope"></i> Ghizlaneelouakili7@gmail.com</li>
+                <li><i class="fas fa-phone"></i> +212 708283562</li>
+                <li><i class="fas fa-map-marker-alt"></i> Oujda, Maroc</li>
+                <li><i class="fab fa-github"></i>https://github.com/GHIZLANE-ELOUAKILI </li>
+                <li><i class="fab fa-linkedin"></i> https://www.linkedin.com/in/ghizlane-elouakili-17925a34a/</li>
+            </ul>
+
+            <!-- Compétences techniques -->
+            <div class="skill-category">
+                <h3 class="section-title"><i class="fas fa-code"></i> Compétences Techniques</h3>
+                <h4>Langages de Programmation</h4>
+                <div class="skill-items">
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">MySQL</span>
+                </div>
+                <h4 style="margin-top: 15px;">Outils & Technologies</h4>
+                <div class="skill-items">
+                    <span class="skill-tag">Git / GitHub</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">UI/UX</span>
+                 
+                </div>
+                <h4 style="margin-top: 15px;">Concepts</h4>
+                <div class="skill-items">
+                    <span class="skill-tag">Développement Web</span>
+                    <span class="skill-tag">Bases de Données</span>
+                    <span class="skill-tag">Design Responsive</span>
+                   
+                </div>
+            </div>
+
+            <!-- Langues -->
+            <div class="skill-category">
+                <h3 class="section-title"><i class="fas fa-language"></i> Langues</h3>
+                <div class="language-item">
+                    <span class="language-name">Arabe</span>
+                    <div class="language-dots">
+                        <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+                    </div>
+                </div>
+                <div class="language-item">
+                    <span class="language-name">Français</span>
+                    <div class="language-dots">
+                        <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+                    </div>
+                </div>
+                <div class="language-item">
+                    <span class="language-name">Anglais</span>
+                    <div class="language-dots">
+                        <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <!-- Profil -->
+            <section class="summary">
+                <h3 class="section-title" style="border-bottom: none; margin-bottom: 15px;"><i class="fas fa-user-circle"></i> Profil</h3>
+                <p>Étudiante en 3ème année de Génie Informatique passionnée par le développement web. Développement de projets concrets incluant une plateforme d'apprentissage JavaScript et une application de gestion client. À la recherche d'un stage pour appliquer mes compétences techniques en développement web et contribuer à des projets innovants au sein d'une équipe dynamique.</p>
+            </section>
+
+            <!-- Formation -->
+            <section class="content-section">
+                <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Formation</h3>
+                <div class="timeline-item">
+                    <div class="timeline-date">2023 - Présent</div>
+                    <div class="timeline-content">
+                        <h4>Diplôme de Génie Informatique (3ème année)</h4>
+                        <p class="institution">Université Mohammed premier Oujda</p>
+                        <p>Formation en développement Web</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2022</div>
+                    <div class="timeline-content">
+                        <h4>Baccalauréat Sciences Mathématiques</h4>
+                        <p class="institution">Taourirt, Oujda</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projets -->
+            <section class="content-section">
+                <h3 class="section-title"><i class="fas fa-laptop-code"></i> Projets Techniques</h3>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4 class="project-name">JavaScript Académique</h4>
+                        <span class="project-tech">HTML / CSS / JavaScript</span>
+                    </div>
+                    <p class="project-desc">Plateforme d'apprentissage complète avec tutoriels interactifs, exercices pratiques et éditeur de code en ligne. Conception responsive et optimisation pour mobile. Interface intuitive permettant aux débutants d'apprendre JavaScript de manière progressive.</p>
+                    <div class="project-features">
+                        <span>Tutoriels Interactifs</span>
+                        <span>Éditeur de Code en Ligne</span>
+                        <span>Design Responsive</span>
+                        <span>Exercices Pratiques</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4 class="project-name">Application de Gestion Clients</h4>
+                        <span class="project-tech">PHP / MySQL / Bootstrap</span>
+                    </div>
+                    <p class="project-desc">Système web complet avec authentification utilisateur, opérations CRUD, interface d'administration, export CSV et génération de rapports. Architecture MVC simplifiée pour une maintenabilité optimale. Interface utilisateur intuitive construite avec Bootstrap.</p>
+                    <div class="project-features">
+                        <span>Authentification</span>
+                        <span>CRUD Complet</span>
+                        <span>Interface Admin</span>
+                        <span>Export CSV</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4 class="project-name">Site Portfolio Personnel</h4>
+                        <span class="project-tech">HTML / CSS / JavaScript</span>
+                    </div>
+                    <p class="project-desc">Conception et développement d'un site portfolio responsive présentant mes compétences et projets. Implémentation d'animations CSS modernes et d'une navigation fluide. Optimisation pour les moteurs de recherche et respect des normes d'accessibilité web.</p>
+                    <div class="project-features">
+                        <span>Design Moderne</span>
+                        <span>Animations CSS</span>
+                        <span>SEO Optimisé</span>
+                        <span>Accessibilité Web</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loisirs -->
+            <section class="content-section">
+                <h3 class="section-title"><i class="fas fa-palette"></i> Loisirs & Centres d'Intérêt</h3>
+                <div class="hobby-items">
+                    <div class="hobby-item">
+                        <div class="hobby-icon"><i class="fas fa-code"></i></div>
+                        <span>Veille Techno</span>
+                    </div>
+                    <div class="hobby-item">
+                        <div class="hobby-icon"><i class="fas fa-book-open"></i></div>
+                        <span>Lecture Tech</span>
+                    </div>
+                    <div class="hobby-item">
+                        <div class="hobby-icon"><i class="fas fa-gamepad"></i></div>
+                        <span>Jeux de Stratégie</span>
+                    </div>
+                    <div class="hobby-item">
+                        <div class="hobby-icon"><i class="fas fa-hiking"></i></div>
+                        <span>Randonnée</span>
+                    </div>
+                    <div class="hobby-item">
+                        <div class="hobby-icon"><i class="fas fa-music"></i></div>
+                        <span>Musique</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Animations améliorées
+        document.querySelectorAll('.skill-tag').forEach(tag => {
+            tag.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px)';
+                this.style.boxShadow = '0 6px 20px rgba(0, 212, 255, 0.3)';
+            });
+            tag.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Effet de luminosité sur la photo
+        const photo = document.querySelector('.photo-placeholder');
+        photo.addEventListener('mousemove', (e) => {
+            const rect = photo.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const glowX = (x - centerX) / centerX * 10;
+            const glowY = (y - centerY) / centerY * 10;
+            
+            photo.style.boxShadow = `
+                ${glowX}px ${glowY}px 40px rgba(0, 212, 255, 0.4),
+                0 0 30px rgba(0, 212, 255, 0.2)
+            `;
+        });
+
+        photo.addEventListener('mouseleave', () => {
+            photo.style.boxShadow = '0 0 30px rgba(0, 212, 255, 0.2)';
+        });
+
+        console.log('CV "Nexus" de Salma BOUAYAD chargé avec succès. Thème cyberpunk moderne activé.');
+    </script>
+</body>
+</html>
