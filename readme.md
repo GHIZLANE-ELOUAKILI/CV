@@ -1,4 +1,4 @@
-🚀 CV Cyberpunk - Ghizlane ELOUAKILI
+🚀 CV - Ghizlane ELOUAKILI
 📋 Description
 CV moderne et interactif avec un design cyberpunk inspiré de l'univers tech. Interface élégante avec effets glassmorphism, animations fluides et palette de couleurs néon bleue/cyan.
 

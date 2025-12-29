@@ -3,32 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salma BOUAYAD - Développeuse Web Junior</title>
+    <title>Ghizlane ELOUAKILI - Étudiante en Génie Informatique | Recherche Stage Développement Web</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-blue: #00AEEF;
-            --accent-blue: #2AC3FF;
-            --accent-cyan: #00D4FF;
-            --accent-navy: #0087CC;
-            --bg-dark: #0F0F0F;
-            --bg-card: #1A1A1A;
-            --text-light: #F5F5F5;
-            --text-muted: #A0A0A0;
-            --glass-bg: rgba(26, 26, 26, 0.7);
-            --glass-border: rgba(0, 174, 239, 0.2);
-            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --primary-blue: #3B82F6;
+            --accent-blue: #60A5FA;
+            --accent-cyan: #06B6D4;
+            --accent-navy: #1D4ED8;
+            --bg-light: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(59, 130, 246, 0.15);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
             --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            --radius: 12px;
+            --radius: 16px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-            color: var(--text-light);
+            background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+            color: var(--text-dark);
             line-height: 1.6;
             padding: 20px;
             display: flex;
@@ -42,44 +42,21 @@
             display: grid;
             grid-template-columns: 1.1fr 2fr;
             background: var(--bg-card);
-            border-radius: 24px;
+            border-radius: var(--radius);
             overflow: hidden;
             box-shadow: var(--shadow);
             position: relative;
             border: 1px solid var(--glass-border);
-            backdrop-filter: blur(10px);
         }
 
-        /* Effet cyberpunk */
-        .cv-container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
-            z-index: 1;
-        }
-
-        .cv-container::after {
-            content: "01100100 01100101 01110110 01100101 01101100 01101111 01110000 01110000 01100101 01110101 01110011 01100101";
-            position: absolute;
-            bottom: 20px;
-            right: 30px;
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.7rem;
-            color: rgba(0, 212, 255, 0.2);
-            letter-spacing: 2px;
-            pointer-events: none;
-        }
-
-        /* ===== SIDEBAR GAUCHE ===== */
+        /* SIDEBAR GAUCHE */
         .sidebar {
-            background: rgba(15, 15, 15, 0.9);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
             padding: 40px 30px;
             border-right: 1px solid var(--glass-border);
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         .profile-section {
@@ -87,46 +64,51 @@
             margin-bottom: 40px;
         }
     
-       .photo-placeholder {
-    width: 115px;
-    height: 115px;
-    border-radius: 50%;      /* ✅ Correction ici */
-    overflow: hidden;
-    margin: 0 auto 20px;
+        .photo-placeholder {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 3px solid var(--accent-blue);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    border: 2px solid rgba(42, 195, 255, 0.4);
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.photo-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 50%;      /* Optionnel mais recommandé */
-}
-
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+        }
 
         .name {
             font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--text-light);
+            font-weight: 700;
+            color: var(--text-dark);
             margin-bottom: 5px;
-            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .title {
-            color: var(--accent-blue);
-            font-weight: 500;
+            color: var(--primary-blue);
+            font-weight: 600;
             font-size: 1.1rem;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
+        }
+
+        .stage-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 5px;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
         }
 
         .contact-info {
@@ -144,7 +126,7 @@
         }
 
         .contact-info li:hover {
-            color: var(--text-light);
+            color: var(--primary-blue);
             transform: translateX(5px);
         }
 
@@ -155,14 +137,14 @@
             font-size: 1rem;
         }
 
-        /* Compétences */
+        /* Section Titre */
         .section-title {
             font-size: 1.1rem;
             font-weight: 600;
-            color: var(--text-light);
+            color: var(--text-dark);
             margin-bottom: 20px;
             padding-bottom: 8px;
-            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
             display: flex;
             align-items: center;
         }
@@ -172,16 +154,70 @@
             color: var(--accent-cyan);
         }
 
+        /* Formation dans la sidebar */
+        .education-sidebar {
+            margin-bottom: 30px;
+        }
+
+        .education-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .education-item h4 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .education-item .date {
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            font-family: 'Roboto Mono', monospace;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .education-item .institution {
+            color: var(--primary-blue);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .education-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Compétences */
+        .skills-container {
+            margin-bottom: 30px;
+        }
+
         .skill-category {
             margin-bottom: 25px;
         }
 
         .skill-category h4 {
             font-size: 0.9rem;
-            color: var(--accent-blue);
+            color: var(--primary-blue);
             margin-bottom: 10px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-category h4 i {
+            margin-right: 8px;
+            font-size: 0.9rem;
         }
 
         .skill-items {
@@ -191,23 +227,34 @@
         }
 
         .skill-tag {
-            background: rgba(0, 174, 239, 0.1);
-            color: var(--accent-cyan);
+            background: rgba(59, 130, 246, 0.08);
+            color: var(--primary-blue);
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 500;
-            border: 1px solid rgba(0, 212, 255, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.2);
             transition: var(--transition);
             cursor: default;
         }
 
         .skill-tag:hover {
-            background: rgba(0, 212, 255, 0.2);
-            color: white;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-navy);
             transform: translateY(-2px);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+
+        .skill-tag.mastery {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: var(--accent-blue);
+            color: var(--accent-navy);
+        }
+
+        .skill-tag.learning {
+            background: rgba(59, 130, 246, 0.05);
+            border-color: rgba(59, 130, 246, 0.1);
         }
 
         /* Langues */
@@ -220,7 +267,7 @@
 
         .language-name {
             font-size: 0.95rem;
-            color: var(--text-muted);
+            color: var(--text-dark);
         }
 
         .language-dots {
@@ -232,35 +279,79 @@
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(203, 213, 225, 0.5);
         }
 
         .dot.filled {
-            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
-            box-shadow: 0 0 5px var(--accent-cyan);
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+            box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
         }
 
-        /* ===== CONTENU PRINCIPAL ===== */
+        /* CONTENU PRINCIPAL */
         .main-content {
             padding: 40px 35px;
-            background: rgba(15, 15, 15, 0.7);
+            background: var(--bg-light);
         }
 
         /* Profil */
         .summary {
-            background: rgba(0, 174, 239, 0.05);
-            padding: 25px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+            padding: 30px;
             border-radius: var(--radius);
             margin-bottom: 40px;
             border-left: 4px solid var(--accent-cyan);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(0, 212, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .summary h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .summary h3 i {
+            margin-right: 10px;
         }
 
         .summary p {
             font-size: 0.95rem;
-            color: var(--text-muted);
+            color: var(--text-dark);
             line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .summary ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .summary li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .stage-highlight {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid var(--accent-blue);
+        }
+
+        .stage-highlight h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .stage-highlight p {
+            color: var(--text-dark);
+            font-weight: 500;
         }
 
         /* Sections */
@@ -268,109 +359,65 @@
             margin-bottom: 35px;
         }
 
-        /* Formation */
-        .timeline-item {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 15px;
-            margin-bottom: 25px;
-            padding-bottom: 25px;
-            border-bottom: 1px dashed rgba(0, 212, 255, 0.1);
-            position: relative;
-        }
-
-        .timeline-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .timeline-date {
-            font-family: 'Roboto Mono', monospace;
-            color: var(--accent-cyan);
-            font-weight: 500;
-            font-size: 0.9rem;
-            white-space: nowrap;
-            padding-top: 3px;
-        }
-
-        .timeline-content h4 {
-            font-size: 1.05rem;
-            margin-bottom: 5px;
-            color: var(--text-light);
-        }
-
-        .timeline-content .institution {
-            color: var(--accent-blue);
-            font-weight: 500;
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-        }
-
-        .timeline-content p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
         /* Projets */
+        .project-type {
+            margin-bottom: 30px;
+        }
+
+        .project-type h4 {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 3px solid var(--accent-cyan);
+        }
+
         .project-card {
-            background: rgba(26, 26, 26, 0.7);
-            border: 1px solid rgba(0, 174, 239, 0.1);
+            background: white;
+            border: 1px solid rgba(226, 232, 240, 0.8);
             border-radius: var(--radius);
-            padding: 22px;
+            padding: 25px;
             margin-bottom: 20px;
             transition: var(--transition);
             position: relative;
             overflow: hidden;
         }
 
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
-            transition: 0.5s;
-        }
-
-        .project-card:hover::before {
-            left: 100%;
-        }
-
         .project-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 174, 239, 0.15);
-            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent-blue);
         }
 
         .project-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
         }
 
         .project-name {
             font-size: 1.1rem;
             font-weight: 600;
-            color: var(--text-light);
+            color: var(--text-dark);
         }
 
         .project-tech {
             font-family: 'Roboto Mono', monospace;
             font-size: 0.8rem;
             color: var(--accent-cyan);
-            background: rgba(0, 174, 239, 0.1);
-            padding: 4px 10px;
+            background: rgba(6, 182, 212, 0.1);
+            padding: 4px 12px;
             border-radius: 12px;
-            border: 1px solid rgba(0, 212, 255, 0.2);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            font-weight: 500;
         }
 
         .project-desc {
             font-size: 0.92rem;
             color: var(--text-muted);
             margin-bottom: 15px;
+            line-height: 1.6;
         }
 
         .project-features {
@@ -381,56 +428,15 @@
 
         .project-features span {
             font-size: 0.8rem;
-            background: rgba(0, 212, 255, 0.1);
-            color: var(--accent-cyan);
-            padding: 4px 12px;
+            background: rgba(59, 130, 246, 0.08);
+            color: var(--primary-blue);
+            padding: 5px 12px;
             border-radius: 20px;
-            border: 1px solid rgba(0, 212, 255, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            font-weight: 500;
         }
 
-        /* Loisirs */
-        .hobby-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .hobby-icon {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: rgba(0, 174, 239, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-cyan);
-            font-size: 1.8rem;
-            border: 2px solid rgba(0, 212, 255, 0.2);
-            transition: var(--transition);
-        }
-
-        .hobby-icon:hover {
-            background: rgba(0, 212, 255, 0.2);
-            color: white;
-            transform: scale(1.1) rotate(5deg);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
-        }
-
-        .hobby-item {
-            text-align: center;
-            flex: 1;
-            min-width: 70px;
-        }
-
-        .hobby-item span {
-            display: block;
-            margin-top: 10px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* ===== RESPONSIVE ===== */
+        /* RESPONSIVE */
         @media (max-width: 900px) {
             .cv-container {
                 grid-template-columns: 1fr;
@@ -445,8 +451,7 @@
             body { padding: 10px; }
             .sidebar, .main-content { padding: 30px 20px; }
             .project-header { flex-direction: column; gap: 10px; }
-            .photo-placeholder { width: 130px; height: 130px; font-size: 2.8rem; }
-            .hobby-items { justify-content: center; }
+            .photo-placeholder { width: 130px; height: 130px; }
         }
 
         /* Effet de survol général */
@@ -480,44 +485,77 @@
             <div class="profile-section">
                 <div class="photo-placeholder">
                     <img src="meee.jpg"> 
-                   
                 </div>
-                <h1 class="name">GHIZLANE-ELOUAKILI</h1>
-                <p class="title">Génie informatique</p>
+                <h1 class="name">GHIZLANE ELOUAKILI</h1>
+                <p class="title">Éleve en Génie Informatique</p>
+                <div class="stage-badge">
+                    <i class="fas fa-search"></i> Recherche Stage Développement Web
+                </div>
             </div>
 
             <ul class="contact-info">
                 <li><i class="fas fa-envelope"></i> Ghizlaneelouakili7@gmail.com</li>
                 <li><i class="fas fa-phone"></i> +212 708283562</li>
                 <li><i class="fas fa-map-marker-alt"></i> Oujda, Maroc</li>
-                <li><i class="fab fa-github"></i>https://github.com/GHIZLANE-ELOUAKILI </li>
-                <li><i class="fab fa-linkedin"></i> https://www.linkedin.com/in/ghizlane-elouakili-17925a34a/</li>
+                <li><i class="fab fa-github"></i> github.com/GHIZLANE-ELOUAKILI</li>
+                <li><i class="fab fa-linkedin"></i> linkedin.com/in/ghizlane-elouakili</li>
             </ul>
 
+            <!-- Formation -->
+            <div class="education-sidebar">
+                <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Formation</h3>
+                <div class="education-item">
+                    <h4>Diplôme de Génie Informatique</h4>
+                    <div class="date">2023 - Présent</div>
+                    <div class="institution">Université Mohammed Premier Oujda</div>
+                    <p>3ème année spécialité Développement Web</p>
+                </div>
+                <div class="education-item">
+                    <h4>Baccalauréat Sciences Mathématiques</h4>
+                    <div class="date">2022</div>
+                    <div class="institution">Lycée Taourirt, Oujda</div>
+                    <p>Mention Bien</p>
+                </div>
+            </div>
+
             <!-- Compétences techniques -->
-            <div class="skill-category">
-                <h3 class="section-title"><i class="fas fa-code"></i> Compétences Techniques</h3>
-                <h4>Langages de Programmation</h4>
-                <div class="skill-items">
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">HTML</span>
-                    <span class="skill-tag">CSS3</span>
-                    <span class="skill-tag">PHP</span>
-                    <span class="skill-tag">MySQL</span>
+            <div class="skills-container">
+                <h3 class="section-title"><i class="fas fa-code"></i> Compétences</h3>
+                
+                <div class="skill-category">
+                    <h4><i class="fas fa-star"></i> Maîtrise</h4>
+                    <div class="skill-items">
+                        <span class="skill-tag mastery">HTML5</span>
+                        <span class="skill-tag mastery">CSS3</span>
+                        <span class="skill-tag mastery">JavaScript</span>
+                        <span class="skill-tag mastery">PHP</span>
+                        <span class="skill-tag mastery">MySQL</span>
+                        <span class="skill-tag mastery">Git / GitHub</span>
+                        <span class="skill-tag mastery">VS Code</span>
+                    </div>
                 </div>
-                <h4 style="margin-top: 15px;">Outils & Technologies</h4>
-                <div class="skill-items">
-                    <span class="skill-tag">Git / GitHub</span>
-                    <span class="skill-tag">VS Code</span>
-                    <span class="skill-tag">UI/UX</span>
-                 
+
+                <div class="skill-category">
+                    <h4><i class="fas fa-rocket"></i> En Apprentissage</h4>
+                    <div class="skill-items">
+                        <span class="skill-tag learning">React.js</span>
+                        <span class="skill-tag learning">Node.js</span>
+                        <span class="skill-tag learning">Python</span>
+                        <span class="skill-tag learning">UI/UX Design</span>
+                        <span class="skill-tag learning">API REST</span>
+                    </div>
                 </div>
-                <h4 style="margin-top: 15px;">Concepts</h4>
-                <div class="skill-items">
-                    <span class="skill-tag">Développement Web</span>
-                    <span class="skill-tag">Bases de Données</span>
-                    <span class="skill-tag">Design Responsive</span>
-                   
+
+                <div class="skill-category">
+                    <h4><i class="fas fa-users"></i> Soft Skills</h4>
+                    <div class="skill-items">
+                        <span class="skill-tag">Travail d'équipe</span>
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Résolution de problèmes</span>
+                        <span class="skill-tag">Gestion du temps</span>
+                        <span class="skill-tag">Adaptabilité</span>
+                        <span class="skill-tag">Créativité</span>
+                    </div>
                 </div>
             </div>
 
@@ -549,97 +587,98 @@
         <main class="main-content">
             <!-- Profil -->
             <section class="summary">
-                <h3 class="section-title" style="border-bottom: none; margin-bottom: 15px;"><i class="fas fa-user-circle"></i> Profil</h3>
-                <p>Étudiante en 3ème année de Génie Informatique passionnée par le développement web. Développement de projets concrets incluant une plateforme d'apprentissage JavaScript et une application de gestion client. À la recherche d'un stage pour appliquer mes compétences techniques en développement web et contribuer à des projets innovants au sein d'une équipe dynamique.</p>
-            </section>
-
-            <!-- Formation -->
-            <section class="content-section">
-                <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Formation</h3>
-                <div class="timeline-item">
-                    <div class="timeline-date">2023 - Présent</div>
-                    <div class="timeline-content">
-                        <h4>Diplôme de Génie Informatique (3ème année)</h4>
-                        <p class="institution">Université Mohammed premier Oujda</p>
-                        <p>Formation en développement Web</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">2022</div>
-                    <div class="timeline-content">
-                        <h4>Baccalauréat Sciences Mathématiques</h4>
-                        <p class="institution">Taourirt, Oujda</p>
-                    </div>
-                </div>
+                <p>Éleve en 3ème année de Génie Informatique, je dispose des compétences techniques et personnelles nécessaires pour contribuer efficacement à vos projets de développement web :</p>
+                
+                <ul>
+                    <li><strong>Développement Front-End</strong> : Maîtrise de HTML5, CSS3 et JavaScript pour créer des interfaces utilisateur modernes et responsives</li>
+                    <li><strong>Développement Back-End</strong> : Expérience en PHP et MySQL pour la création d'applications web dynamiques</li>
+                    <li><strong>Gestion de versions</strong> : Utilisation régulière de Git/GitHub pour le suivi des projets</li>
+                    <li><strong>Résolution de problèmes</strong> : Capacité à analyser et résoudre des problèmes techniques complexes</li>
+                    <li><strong>Apprentissage rapide</strong> : Curiosité naturelle pour les nouvelles technologies et frameworks</li>
+                </ul>
+                
+            
             </section>
 
             <!-- Projets -->
             <section class="content-section">
-                <h3 class="section-title"><i class="fas fa-laptop-code"></i> Projets Techniques</h3>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h4 class="project-name">JavaScript Académique</h4>
-                        <span class="project-tech">HTML / CSS / JavaScript</span>
+                <h3 class="section-title"><i class="fas fa-laptop-code"></i> Projets</h3>
+                
+                <div class="project-type">
+                    <h4>Projets Académiques</h4>
+                    
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h4 class="project-name">Application de Gestion Clients</h4>
+                            <span class="project-tech">PHP / MySQL / Bootstrap</span>
+                        </div>
+                        <p class="project-desc">Projet académique développé dans le cadre du cours de bases de données. Système web complet avec authentification utilisateur, opérations CRUD, interface d'administration, export CSV et génération de rapports. Architecture MVC simplifiée pour une maintenabilité optimale.</p>
+                        <div class="project-features">
+                            <span>Authentification</span>
+                            <span>CRUD Complet</span>
+                            <span>Interface Admin</span>
+                            <span>Export CSV</span>
+                        </div>
                     </div>
-                    <p class="project-desc">Plateforme d'apprentissage complète avec tutoriels interactifs, exercices pratiques et éditeur de code en ligne. Conception responsive et optimisation pour mobile. Interface intuitive permettant aux débutants d'apprendre JavaScript de manière progressive.</p>
-                    <div class="project-features">
-                        <span>Tutoriels Interactifs</span>
-                        <span>Éditeur de Code en Ligne</span>
-                        <span>Design Responsive</span>
-                        <span>Exercices Pratiques</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h4 class="project-name">Application de Gestion Clients</h4>
-                        <span class="project-tech">PHP / MySQL / Bootstrap</span>
-                    </div>
-                    <p class="project-desc">Système web complet avec authentification utilisateur, opérations CRUD, interface d'administration, export CSV et génération de rapports. Architecture MVC simplifiée pour une maintenabilité optimale. Interface utilisateur intuitive construite avec Bootstrap.</p>
-                    <div class="project-features">
-                        <span>Authentification</span>
-                        <span>CRUD Complet</span>
-                        <span>Interface Admin</span>
-                        <span>Export CSV</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h4 class="project-name">Site Portfolio Personnel</h4>
-                        <span class="project-tech">HTML / CSS / JavaScript</span>
-                    </div>
-                    <p class="project-desc">Conception et développement d'un site portfolio responsive présentant mes compétences et projets. Implémentation d'animations CSS modernes et d'une navigation fluide. Optimisation pour les moteurs de recherche et respect des normes d'accessibilité web.</p>
-                    <div class="project-features">
-                        <span>Design Moderne</span>
-                        <span>Animations CSS</span>
-                        <span>SEO Optimisé</span>
-                        <span>Accessibilité Web</span>
+                    
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h4 class="project-name">Système de Gestion de Bibliothèque</h4>
+                            <span class="project-tech">Java / MySQL / Swing</span>
+                        </div>
+                        <p class="project-desc">Application desktop développée en Java pour la gestion d'une bibliothèque universitaire. Fonctionnalités incluant la gestion des emprunts, réservations, catalogue de livres et statistiques d'utilisation.</p>
+                        <div class="project-features">
+                            <span>Interface Graphique</span>
+                            <span>Gestion des Emprunts</span>
+                            <span>Base de Données</span>
+                            <span>Rapports Statistiques</span>
+                        </div>
                     </div>
                 </div>
-            </section>
 
-            <!-- Loisirs -->
-            <section class="content-section">
-                <h3 class="section-title"><i class="fas fa-palette"></i> Loisirs & Centres d'Intérêt</h3>
-                <div class="hobby-items">
-                    <div class="hobby-item">
-                        <div class="hobby-icon"><i class="fas fa-code"></i></div>
-                        <span>Veille Techno</span>
+                <div class="project-type">
+                    <h4>Projets Personnels</h4>
+                    
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h4 class="project-name">JavaScript Académique</h4>
+                            <span class="project-tech">HTML / CSS / JavaScript</span>
+                        </div>
+                        <p class="project-desc">Plateforme d'apprentissage complète développée personnellement pour pratiquer mes compétences en JavaScript. Tutoriels interactifs, exercices pratiques et éditeur de code en ligne. Conception responsive et optimisation pour mobile.</p>
+                        <div class="project-features">
+                            <span>Tutoriels Interactifs</span>
+                            <span>Éditeur de Code en Ligne</span>
+                            <span>Design Responsive</span>
+                            <span>Exercices Pratiques</span>
+                        </div>
                     </div>
-                    <div class="hobby-item">
-                        <div class="hobby-icon"><i class="fas fa-book-open"></i></div>
-                        <span>Lecture Tech</span>
+                    
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h4 class="project-name">Site Portfolio Personnel</h4>
+                            <span class="project-tech">HTML / CSS / JavaScript</span>
+                        </div>
+                        <p class="project-desc">Conception et développement d'un site portfolio responsive présentant mes compétences et projets. Implémentation d'animations CSS modernes et d'une navigation fluide. Optimisation pour les moteurs de recherche et respect des normes d'accessibilité web.</p>
+                        <div class="project-features">
+                            <span>Design Moderne</span>
+                            <span>Animations CSS</span>
+                            <span>SEO Optimisé</span>
+                            <span>Accessibilité Web</span>
+                        </div>
                     </div>
-                    <div class="hobby-item">
-                        <div class="hobby-icon"><i class="fas fa-gamepad"></i></div>
-                        <span>Jeux de Stratégie</span>
-                    </div>
-                    <div class="hobby-item">
-                        <div class="hobby-icon"><i class="fas fa-hiking"></i></div>
-                        <span>Randonnée</span>
-                    </div>
-                    <div class="hobby-item">
-                        <div class="hobby-icon"><i class="fas fa-music"></i></div>
-                        <span>Musique</span>
+                    
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h4 class="project-name">Application Météo</h4>
+                            <span class="project-tech">JavaScript / API REST</span>
+                        </div>
+                        <p class="project-desc">Application web utilisant une API météo pour afficher les prévisions en temps réel. Fonctionnalités de recherche par ville, changement d'unités de température et interface utilisateur intuitive.</p>
+                        <div class="project-features">
+                            <span>API Intégration</span>
+                            <span>Design Responsive</span>
+                            <span>Recherche par Ville</span>
+                            <span>Prévisions 5 Jours</span>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -651,7 +690,7 @@
         document.querySelectorAll('.skill-tag').forEach(tag => {
             tag.addEventListener('mouseenter', function() {
                 this.style.transform = 'translateY(-4px)';
-                this.style.boxShadow = '0 6px 20px rgba(0, 212, 255, 0.3)';
+                this.style.boxShadow = '0 6px 20px rgba(59, 130, 246, 0.2)';
             });
             tag.addEventListener('mouseleave', function() {
                 this.style.transform = 'translateY(0)';
@@ -661,28 +700,30 @@
 
         // Effet de luminosité sur la photo
         const photo = document.querySelector('.photo-placeholder');
-        photo.addEventListener('mousemove', (e) => {
-            const rect = photo.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const glowX = (x - centerX) / centerX * 10;
-            const glowY = (y - centerY) / centerY * 10;
-            
-            photo.style.boxShadow = `
-                ${glowX}px ${glowY}px 40px rgba(0, 212, 255, 0.4),
-                0 0 30px rgba(0, 212, 255, 0.2)
-            `;
-        });
+        if (photo) {
+            photo.addEventListener('mousemove', (e) => {
+                const rect = photo.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const glowX = (x - centerX) / centerX * 10;
+                const glowY = (y - centerY) / centerY * 10;
+                
+                photo.style.boxShadow = `
+                    ${glowX}px ${glowY}px 40px rgba(59, 130, 246, 0.2),
+                    0 0 30px rgba(59, 130, 246, 0.1)
+                `;
+            });
 
-        photo.addEventListener('mouseleave', () => {
-            photo.style.boxShadow = '0 0 30px rgba(0, 212, 255, 0.2)';
-        });
+            photo.addEventListener('mouseleave', () => {
+                photo.style.boxShadow = '0 4px 20px rgba(59, 130, 246, 0.15)';
+            });
+        }
 
-        console.log('CV "Nexus" de Salma BOUAYAD chargé avec succès. Thème cyberpunk moderne activé.');
+        console.log('CV de Ghizlane ELOUAKILI chargé avec succès. Design clair et professionnel activé.');
     </script>
 </body>
 </html>
